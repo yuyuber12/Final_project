@@ -1,0 +1,354 @@
+/* ============================================================
+   TUTOR PROFILE PAGE — shared between TutorProfile and ProfilePage
+   ============================================================ */
+.page-bg-wrapper.page-tutor-profile { --page-bg: url('/images/background3.png'); }
+.profile-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+.profile-header-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 28px 32px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    min-height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-accent));
+    box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.profile-info { flex: 1; }
+
+.profile-info h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--green-deep);
+    margin: 0 0 10px;
+}
+
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.profile-tag {
+    background: rgba(82, 183, 136, 0.15);
+    color: var(--green-mid);
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(82, 183, 136, 0.25);
+}
+
+.profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.profile-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.profile-meta .meta-rating { color: #e6a817; font-weight: 700; }
+.profile-meta .meta-price  { color: var(--green-mid); font-weight: 700; }
+
+.profile-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+    align-items: start;
+}
+
+[dir="rtl"] .profile-body {
+    grid-template-columns: 280px 1fr;
+}
+
+.profile-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 20px;
+}
+
+.profile-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-about p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.profile-lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-lesson-item {
+    background: rgba(82, 183, 136, 0.07);
+    border: 1px solid rgba(82, 183, 136, 0.25);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+
+.profile-lesson-item:hover {
+    border-color: rgba(82, 183, 136, 0.55);
+    background: rgba(82, 183, 136, 0.11);
+}
+
+.profile-lesson-item-selected {
+    border-color: var(--green-mid) !important;
+    background: rgba(82, 183, 136, 0.18) !important;
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.22);
+}
+
+.profile-lesson-item-booked {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: rgba(180, 180, 180, 0.1) !important;
+    border-color: rgba(180, 180, 180, 0.35) !important;
+}
+
+.profile-lesson-item-booked:hover {
+    border-color: rgba(180, 180, 180, 0.35) !important;
+    background: rgba(180, 180, 180, 0.1) !important;
+}
+
+.lesson-status-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.badge-booked-label {
+    background: rgba(231, 76, 60, 0.12);
+    color: #c0392b;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.profile-lesson-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+}
+
+.profile-lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.profile-lesson-notes {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 8px 0 0;
+    line-height: 1.5;
+    border-top: 1px solid rgba(82,183,136,0.15);
+    padding-top: 8px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.course-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--green-mid);
+    font-weight: 500;
+}
+
+.course-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: var(--green-accent);
+}
+
+.review-item {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(82, 183, 136, 0.12);
+}
+
+.review-item:last-child { border-bottom: none; padding-bottom: 0; }
+.review-item:first-child { padding-top: 0; }
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.review-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-deep);
+}
+
+.review-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Sidebar schedule card */
+.schedule-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    position: sticky;
+    top: 90px;
+}
+
+.schedule-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 0 0 18px;
+}
+
+.schedule-price-box {
+    background: rgba(82, 183, 136, 0.1);
+    border: 1px solid rgba(82, 183, 136, 0.25);
+    border-radius: var(--radius-btn);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.schedule-price-box .price-icon { font-size: 20px; }
+
+.schedule-price-box .price-amount {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green-deep);
+}
+
+.schedule-price-box .price-label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.schedule-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.btn-contact-tutor {
+    width: 100%;
+    padding: 12px;
+    background: var(--green-mid);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    margin-bottom: 8px;
+}
+
+.btn-contact-tutor:hover {
+    background: var(--green-deep);
+    transform: translateY(-1px);
+}
+
+.contact-required-note {
+    color: #e67e22 !important;
+    font-size: 12px !important;
+    text-align: center;
+}
+
+.contacted-badge {
+    background: rgba(82, 183, 136, 0.15);
+    border: 1px solid var(--green-accent);
+    color: var(--green-deep);
+    border-radius: var(--radius-btn);
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .profile-body {
+        grid-template-columns: 1fr;
+    }
+    [dir="rtl"] .profile-body {
+        grid-template-columns: 1fr;
+    }
+    .profile-header-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .profile-tags,
+    .profile-meta {
+        justify-content: center;
+    }
+}

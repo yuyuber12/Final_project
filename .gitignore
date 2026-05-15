@@ -1,0 +1,4 @@
+client/public/nagishli-files/
+server/.env
+node_modules/
+client/dist/

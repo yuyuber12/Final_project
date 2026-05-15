@@ -1,0 +1,250 @@
+/* ============================================================
+   TUTOR PANEL PAGE
+   ============================================================ */
+.page-bg-wrapper.page-tutor-panel { --page-bg: url('/images/background4.png'); }
+.tutor-panel-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+.tutor-panel-page h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    margin: 0 0 4px;
+}
+
+.tutor-panel-page > p {
+    color: rgba(255,255,255,0.88);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.tutor-panel-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px;
+    align-items: start;
+}
+
+[dir="rtl"] .tutor-panel-layout {
+    grid-template-columns: 340px 1fr;
+}
+
+/* Open lesson form */
+.open-lesson-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 28px;
+    box-shadow: var(--shadow-soft);
+}
+
+.open-lesson-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--green-deep);
+    margin: 0 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-open-lesson {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    color: white;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 14px rgba(26, 71, 42, 0.3);
+}
+
+.btn-open-lesson:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 71, 42, 0.4);
+}
+
+.btn-open-lesson:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* My lessons list (right column) */
+.my-lessons-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    position: sticky;
+    top: 90px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+}
+
+.my-lessons-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--green-deep);
+    margin: 0 0 18px;
+}
+
+.my-lesson-item {
+    background: var(--card-inner);
+    border: 1px solid rgba(82,183,136,0.30);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: all var(--transition);
+}
+
+.my-lesson-item:hover {
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 4px 14px rgba(26,71,42,0.1);
+}
+
+.my-lesson-item .lesson-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+}
+
+.my-lesson-item .lesson-details {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.my-lesson-item .lesson-details span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.lesson-student {
+    font-size: 13px;
+    color: var(--text-main, #222);
+    margin-top: 6px;
+}
+
+.lesson-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.status-open {
+    background: rgba(82, 183, 136, 0.15);
+    color: var(--green-mid);
+    border: 1px solid rgba(82, 183, 136, 0.3);
+}
+
+.status-booked {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+    border: 1px solid rgba(59,130,246,0.25);
+}
+
+.status-confirmed {
+    background: rgba(39, 174, 96, 0.12);
+    color: #27ae60;
+    border: 1px solid rgba(39,174,96,0.3);
+}
+
+.stat-confirmed {
+    border-top: 3px solid #27ae60;
+}
+
+/* Tutor panel stat cards wrapper */
+.tutor-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+/* ===== בחירת מיקום שיעור ===== */
+.lesson-mode-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.lesson-mode-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 10px;
+    background: rgba(255,255,255,0.6);
+    border: 2px solid rgba(82,183,136,0.2);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.lesson-mode-option:hover {
+    background: rgba(255,255,255,0.85);
+    border-color: rgba(82,183,136,0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(26,71,42,0.12);
+}
+
+.lesson-mode-option.mode-active {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(26,71,42,0.35);
+    transform: translateY(-2px);
+}
+
+.mode-option-icon {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.mode-option-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-deep);
+}
+
+.mode-option-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.lesson-mode-option.mode-active .mode-option-label,
+.lesson-mode-option.mode-active .mode-option-sub {
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    .tutor-stats {
+        grid-template-columns: 1fr;
+    }
+    .tutor-panel-layout {
+        grid-template-columns: 1fr;
+    }
+    [dir="rtl"] .tutor-panel-layout {
+        grid-template-columns: 1fr;
+    }
+}

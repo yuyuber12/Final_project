@@ -1,0 +1,51 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #efefef;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111;
+}
+
+.container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.endpoint {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  padding: 20px 25px;
+  margin-bottom: 30px;
+}
+
+.endpoint h2 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.endpoint p {
+  margin: 0 0 15px;
+  font-size: 15px;
+}
+
+pre {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  padding: 12px;
+  font-size: 14px;
+  overflow-x: auto;
+}
+
+code {
+  font-family: Consolas, monospace;
+}

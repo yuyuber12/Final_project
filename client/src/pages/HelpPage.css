@@ -1,0 +1,200 @@
+/* ============================================================
+   HELP PAGE
+   ============================================================ */
+.page-bg-wrapper.page-help { --page-bg: url('/images/background5.png'); }
+.help-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    direction: rtl;
+}
+
+.help-hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.help-hero-icon {
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+.help-hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color:  rgba(255, 255, 255, 0.92);
+    margin-bottom: 8px;
+}
+
+.help-hero-sub {
+    font-size: 15px;
+    color:  rgba(255, 255, 255, 0.92);
+}
+
+.help-inline-link {
+    background: none;
+    border: none;
+    color:  rgba(255, 255, 255, 0.92);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: inherit;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.help-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--glass-bg);
+    margin-bottom: 18px;
+}
+
+.help-steps {
+    margin-bottom: 40px;
+}
+
+.help-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .help-steps-grid { grid-template-columns: 1fr; }
+}
+
+.help-step-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.help-step-clickable {
+    cursor: pointer;
+}
+
+.help-step-clickable:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+}
+
+.help-step-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.help-step-title {
+    font-weight: 700;
+    color: var(--green-deep);
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.help-step-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.help-faq-section {
+    margin-bottom: 40px;
+}
+
+.help-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.help-role-subtitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--glass-bg);
+    margin: 18px 0 6px;
+}
+
+.help-faq-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow var(--transition);
+}
+
+.help-faq-item.help-faq-open {
+    border-color: var(--green-accent);
+    box-shadow: 0 4px 18px rgba(82, 183, 136, 0.18);
+}
+
+.help-faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: right;
+    gap: 10px;
+}
+
+.help-faq-question:hover {
+    background: rgba(82, 183, 136, 0.06);
+}
+
+.help-faq-arrow {
+    color: var(--green-mid);
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.help-faq-answer {
+    padding: 0 18px 14px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 12px;
+}
+
+.help-contact-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.help-contact-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.help-contact-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+}
+
+.help-contact-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.help-contact-btn {
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: var(--radius-btn);
+}

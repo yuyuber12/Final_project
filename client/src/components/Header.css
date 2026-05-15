@@ -1,0 +1,279 @@
+/* ============================================================
+   HEADER
+   ============================================================ */
+header,
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.582) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 2px 20px rgba(26, 71, 42, 0.08);
+    padding: 0 !important;
+    overflow: visible;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 64px;
+    overflow: visible;
+}
+
+.header-inner .logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted) !important;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.header-link:hover {
+    background:rgba(255, 255, 255, 0.297);
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.profile-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--green-mid);
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background var(--transition), color var(--transition);
+    flex-shrink: 0;
+}
+
+.profile-icon-btn:hover {
+    background: rgba(158, 158, 158, 0.12);
+    color: #9e9e9e;
+}
+
+.profile-icon-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Favorites badge in header */
+.header-fav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.header-fav-badge {
+    background: #e74c3c;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 1px 6px;
+    line-height: 1.4;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* ============================================================
+   HAMBURGER MENU
+   ============================================================ */
+.hamburger-wrap {
+    position: relative;
+}
+
+.hamburger-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.6);
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    padding: 5px 10px 5px 6px;
+    cursor: pointer;
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+.hamburger-btn:hover,
+.hamburger-open {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 4px 16px rgba(26,71,42,0.12);
+}
+
+.hamburger-avatar-initials {
+    border-radius: 50%;
+    background: var(--green-accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hamburger-guest-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.12);
+    color: var(--green-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hamburger-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 2px 0;
+}
+
+.hamburger-lines span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--text-muted);
+    border-radius: 2px;
+    transition: background var(--transition);
+}
+
+.hamburger-btn:hover .hamburger-lines span,
+.hamburger-open .hamburger-lines span {
+    background: var(--green-deep);
+}
+
+/* Dropdown */
+.hamburger-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 220px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hover);
+    z-index: 500;
+    overflow: hidden;
+    animation: hd-appear 0.18s ease;
+}
+
+@keyframes hd-appear {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hd-user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(82,183,136,0.06);
+}
+
+.hd-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hd-user-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.hd-user-role {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.hd-divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 4px 0;
+}
+
+.hd-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a2e1e;
+    text-align: right;
+    direction: rtl;
+    transition: background var(--transition);
+}
+
+.hd-item:hover {
+    background: rgba(82,183,136,0.08);
+}
+
+.hd-icon {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.hd-logout {
+    color: #e74c3c;
+}
+
+.hd-logout .hd-icon {
+    color: #e74c3c;
+}
+
+.hd-logout:hover {
+    background: rgba(231,76,60,0.06);
+}
+
+.hd-login {
+    color: var(--green-mid);
+    font-weight: 600;
+}
+
+.hd-login .hd-icon {
+    color: var(--green-mid);
+}

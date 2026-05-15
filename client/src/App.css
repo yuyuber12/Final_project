@@ -1,0 +1,751 @@
+html, body {
+    background: #41764b;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   PAGE BACKGROUND WRAPPER — תמונת רקע מלאה לפי עמוד
+   ============================================================ */
+.page-bg-wrapper {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(26,71,42,0.60), rgba(26,71,42,0.60)), var(--page-bg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.page-bg-wrapper.page-register { --page-bg: url('/images/background2.png'); }
+.page-bg-wrapper.page-login    { --page-bg: url('/images/background1.png'); }
+
+/* ============================================================
+   DESIGN SYSTEM
+   ============================================================ */
+:root {
+    --green-deep:    #1a472a;
+    --green-mid:     #2d6a4f;
+    --green-accent:  #52b788;
+    --green-light:   #b7e4c7;
+    --glass-bg:      rgba(255, 255, 255, 0.92);
+    --glass-hover:   rgba(255, 255, 255, 0.99);
+    --glass-border:  rgba(82, 183, 136, 0.25);
+    --card-inner:    rgba(209, 242, 222, 0.82);
+    --shadow-soft:   0 8px 32px rgba(26, 71, 42, 0.12);
+    --shadow-hover:  0 16px 48px rgba(26, 71, 42, 0.22);
+    --radius-card:   20px;
+    --radius-btn:    12px;
+    --radius-pill:   999px;
+    --text-dark:     #1a2e1e;
+    --text-muted:    #4a6855;
+    --transition:    0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 { color: #ffffff; }
+
+
+small {
+    display: block;
+    color: #c0392b;
+    font-size: 12px;
+}
+
+a {
+    color: var(--green-mid);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover { color: var(--green-deep); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    color: white;
+    border: none;
+    padding: 11px 26px;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 14px rgba(26, 71, 42, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 71, 42, 0.4);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    color: var(--green-deep);
+    border: 1.5px solid var(--glass-border);
+    padding: 11px 26px;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    background: var(--glass-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Bootstrap btn override */
+.btn.btn-dark {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid)) !important;
+    border: none !important;
+    border-radius: var(--radius-btn) !important;
+    font-weight: 600 !important;
+    padding: 8px 20px !important;
+    box-shadow: 0 4px 14px rgba(26, 71, 42, 0.25);
+    transition: all var(--transition) !important;
+}
+
+.btn.btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 71, 42, 0.35) !important;
+}
+
+/* ============================================================
+   AUTH PAGES (Login / Register) — shared
+   ============================================================ */
+.register-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.register-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    padding: 40px 36px;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: var(--shadow-hover);
+}
+
+.register-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+}
+
+.register-card > p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 4px;
+}
+
+form label {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+form input,
+form select {
+    padding: 11px 14px;
+    border-radius: var(--radius-btn);
+    border: 1.5px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    color: var(--text-dark);
+    transition: all var(--transition);
+    outline: none;
+}
+
+form input:focus,
+form select:focus {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: var(--green-accent);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2);
+}
+
+form .btn,
+form button[type="submit"],
+form button.btn-dark {
+    margin-top: 22px !important;
+    padding: 12px !important;
+    font-size: 15px !important;
+    border-radius: var(--radius-btn) !important;
+    width: 100%;
+}
+
+/* Role picker */
+.role-picker {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius-btn);
+    background: rgba(255,255,255,0.6);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.role-btn:hover {
+    border-color: var(--green-accent);
+    color: var(--green-mid);
+}
+
+.role-btn.role-active {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(26, 71, 42, 0.25);
+}
+
+.field-error {
+    display: block;
+    color: #e05252;
+    font-size: 12px;
+    margin-top: -6px;
+    margin-bottom: 6px;
+}
+
+.login-link {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.login-link a {
+    color: var(--green-mid);
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    color: var(--green-deep);
+    text-decoration: underline;
+}
+
+/* ============================================================
+   FORM FIELD — shared (TutorPanel, EditProfile, Register, ScheduleLesson)
+   ============================================================ */
+.form-field {
+    margin-bottom: 16px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color:var(--text-muted);
+    margin-bottom: 7px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius-btn);
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    color: var(--text-dark);
+    outline: none;
+    transition: all var(--transition);
+    font-family: inherit;
+}
+
+.form-field textarea { min-height: 90px; resize: vertical; }
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    background: rgba(255,255,255,0.95);
+    border-color: var(--green-accent);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 700px) {
+    .form-row { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PRICE WARNING — shared (TutorPanel, EditProfile)
+   ============================================================ */
+.price-warning {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: rgba(230, 126, 34, 0.12);
+    border: 1px solid rgba(230, 126, 34, 0.5);
+    border-radius: 10px;
+    color: #e67e22;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   HOME-SUBJECTS — shared (Home, Dashboard)
+   ============================================================ */
+.home-subjects {
+    margin-top: 40px;
+    padding: 36px 30px;
+    border-radius: var(--radius-card);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+
+.home-subjects h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+}
+
+.home-subjects > p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.subject-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.subject-tag {
+    background: linear-gradient(135deg, var(--green-light), rgba(255,255,255,0.9));
+    color: var(--green-deep);
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(82, 183, 136, 0.3);
+    transition: all var(--transition);
+    cursor: default;
+}
+
+.subject-tag:hover {
+    background: linear-gradient(135deg, var(--green-accent), #40a76c);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(82, 183, 136, 0.35);
+}
+
+/* ============================================================
+   STAT CARD — shared (Dashboard, TutorPanel)
+   ============================================================ */
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+.stat-card .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.stat-card.stat-total   .stat-value { color: var(--text-dark); }
+.stat-card.stat-upcoming .stat-value { color: #3b82f6; }
+.stat-card.stat-done    .stat-value { color: var(--green-mid); }
+
+/* ============================================================
+   EMPTY STATE — shared (Dashboard, TutorPanel)
+   ============================================================ */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    gap: 14px;
+}
+
+.empty-state .empty-icon {
+    font-size: 48px;
+    opacity: 0.35;
+}
+
+.empty-state p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ============================================================
+   CANCEL REASON — shared (Dashboard, TutorPanel)
+   ============================================================ */
+.cancel-reason-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(231, 76, 60, 0.05);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cancel-reason-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0392b;
+}
+
+.cancel-reason-input {
+    width: 100%;
+    border: 1.5px solid rgba(231, 76, 60, 0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    background: rgba(255,255,255,0.8);
+    color: var(--text-dark);
+    transition: border var(--transition);
+}
+
+.cancel-reason-input:focus {
+    border-color: #e74c3c;
+}
+
+.cancel-reason-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-cancel-confirm {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.btn-cancel-confirm:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-cancel-confirm:not(:disabled):hover {
+    background: #c0392b;
+}
+
+.btn-cancel-abort {
+    background: none;
+    border: 1.5px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all var(--transition);
+}
+
+.btn-cancel-abort:hover {
+    border-color: var(--green-mid);
+    color: var(--green-mid);
+}
+
+/* ============================================================
+   LESSON BADGE — shared (Dashboard, ProfilePage)
+   ============================================================ */
+.lesson-badge {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-upcoming {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+    border: 1px solid rgba(59,130,246,0.25);
+}
+
+.badge-done {
+    background: rgba(82, 183, 136, 0.12);
+    color: var(--green-mid);
+    border: 1px solid rgba(82,183,136,0.25);
+}
+
+.badge-booked {
+    background: rgba(234, 179, 8, 0.12);
+    color: #b45309;
+    border: 1px solid rgba(234,179,8,0.3);
+}
+
+.badge-cancelled {
+    background: rgba(231, 76, 60, 0.12);
+    color: #e74c3c;
+    border: 1px solid rgba(231,76,60,0.25);
+}
+
+/* ============================================================
+   MODE BADGES — shared (TutorCard, TutorProfile, ProfilePage)
+   ============================================================ */
+.mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mode-zoom {
+    background: rgba(52, 152, 219, 0.12);
+    color: #1a6fa0;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+.mode-frontal {
+    background: rgba(82, 183, 136, 0.12);
+    color: var(--green-deep);
+    border: 1px solid rgba(82, 183, 136, 0.35);
+}
+
+.mode-distance {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   REVIEW STARS — shared (TutorProfile, ProfilePage, LeaveReview)
+   ============================================================ */
+.review-stars { color: #e6a817; font-size: 14px; letter-spacing: 1px; }
+
+/* ============================================================
+   FAV HEART — shared (TutorCard, TutorProfile, ProfilePage)
+   ============================================================ */
+.fav-heart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    border-radius: 50%;
+    transition: transform 0.18s ease, background var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fav-heart-btn:hover {
+    transform: scale(1.25);
+    background: rgba(231, 76, 60, 0.08);
+}
+
+.fav-heart-btn.fav-heart-active {
+    animation: heart-pop 0.28s ease;
+}
+
+@keyframes heart-pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+.fav-heart-profile {
+    margin-top: 12px;
+    border-radius: var(--radius-btn);
+    padding: 8px 14px;
+    font-size: 15px;
+    border: 1.5px solid rgba(231, 76, 60, 0.3);
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-dark);
+}
+
+.fav-heart-profile:hover {
+    border-color: #e74c3c;
+    transform: none;
+    background: rgba(231, 76, 60, 0.06);
+}
+
+.fav-heart-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   CONTACT TUTOR MODAL — shared (TutorProfile, ProfilePage)
+   ============================================================ */
+.contact-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.contact-modal {
+    background: #fff;
+    border-radius: var(--radius-card);
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    direction: rtl;
+}
+
+.contact-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.contact-modal-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 0;
+}
+
+.contact-modal-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+    padding: 4px;
+}
+
+.contact-modal-close:hover { color: var(--text-dark); }
+
+.contact-modal-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.contact-modal-textarea {
+    width: 100%;
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius-btn);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    direction: rtl;
+    transition: border-color var(--transition);
+    margin-bottom: 14px;
+}
+
+.contact-modal-textarea:focus {
+    outline: none;
+    border-color: var(--green-accent);
+}
+
+.contact-modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.contact-modal-success {
+    text-align: center;
+    padding: 16px 0;
+}
+
+.contact-modal-success-icon {
+    font-size: 44px;
+    margin-bottom: 10px;
+}
+
+.contact-modal-success h3 {
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+}
+
+.contact-modal-success p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   404 PAGE
+   ============================================================ */
+.page-404 {
+    text-align: center;
+    padding: 100px 24px;
+}
+
+.page-404 h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--green-deep);
+}
+

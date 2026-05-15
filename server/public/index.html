@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full API Documentation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #333;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .endpoint {
+            background: #fff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        code {
+            color: #0519f4;
+            background: #f9f2f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>API Documentation</h1>
+
+
+    <!-- Toys API -->
+    <div class="endpoint">
+        <h2>GET /toys</h2>
+        <p>שליפת כל הצעצועים במסד הנתונים עם אפשרויות pagination, sort ו-reverse.</p>
+        <pre><code>curl http://localhost:3001/toys</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>GET /toys/prices?min=&max=&skip=0</h2>
+        <p>שליפת צעצועים לפי טווח מחירים.</p>
+        <pre><code>curl "http://localhost:3001/toys/prices?min=10&max=40&skip=0"</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>GET /toys/single/:id</h2>
+        <p>שליפת צעצוע בודד לפי ID.</p>
+        <pre><code>curl http://localhost:3001/toys/single/69728038bb4f0331f62e594b</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>GET /toys/search?s=query</h2>
+        <p>חיפוש צעצועים לפי מילה.</p>
+        <pre><code>curl http://localhost:3001/toys/search?s=ninja</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>GET /toys/category/:catName?skip=0</h2>
+        <p>שליפת צעצועים לפי קטגוריה.</p>
+        <pre><code>curl http://localhost:3001/toys/category/lego?skip=0</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>POST /toys</h2>
+        <p>הוספת צעצוע חדש (דורש Token).</p>
+        <pre><code>curl -X POST http://localhost:3001/toys \
+-H "Content-Type: application/json" \
+-H "x-api-key: YOUR_TOKEN_HERE" \
+-d '{ "name": "New Toy", "info": "Fun toy", "category": "toys", "price": 50 }'</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>PUT /toys/:id</h2>
+        <p>עדכון צעצוע לפי ID (דורש Token).</p>
+        <pre><code>curl -X PUT http://localhost:3001/toys/69728038bb4f0331f62e594b \
+-H "Content-Type: application/json" \
+-H "x-api-key: YOUR_TOKEN_HERE" \
+-d '{ "name": "Updated Toy", "info": "Updated info", "category": "toys", "price": 60 }'</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>DELETE /toys/:id</h2>
+        <p>מחיקת צעצוע לפי ID (דורש Token).</p>
+        <pre><code>curl -X DELETE http://localhost:3001/toys/69728038bb4f0331f62e594b \
+-H "x-api-key: YOUR_TOKEN_HERE"</code></pre>
+    </div>
+
+    <!-- Users API -->
+    <div class="endpoint">
+        <h2>GET /users</h2>
+        <p>בדיקת שרת (Test endpoint).</p>
+    </div>
+
+    <div class="endpoint">
+        <h2>GET /users/userInfo</h2>
+        <p>שליפת מידע של המשתמש המחובר (דורש Authentication).</p>
+    </div>
+
+    <div class="endpoint">
+        <h2>POST /users</h2>
+        <p>יצירת משתמש חדש.</p>
+        <pre><code>{
+  "name": "User Name",
+  "email": "user@example.com",
+  "password": "123456"
+}</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>POST /users/login</h2>
+        <p>כניסה למשתמש וקבלת JWT Token.</p>
+        <pre><code>{
+  "email": "user@example.com",
+  "password": "123456"
+}</code></pre>
+    </div>
+
+    <!-- Users/Admin abilities -->
+    <div class="endpoint">
+        <h2>Admin / User Abilities</h2>
+        <p>Admin יכול להוסיף, לערוך או למחוק כל צעצוע. User רגיל רק על צעצועים שלו.</p>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const sections = document.querySelectorAll('.endpoint');
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            sections.forEach(section => {
+                section.style.display = section.textContent.toLowerCase().includes(query) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
